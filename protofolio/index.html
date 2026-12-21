@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ahmed Hosam Elsayad | Full Stack Developer</title>
+  <title>Ahmed Hosam Elsayad | Full Stack Developer | A</title>
   <meta name="description" content="Portfolio of Ahmed Hosam Elsayad - Full Stack Developer, UI/UX Designer & AI Enthusiast." />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -68,6 +68,140 @@
       position: relative;
     }
 
+    body[data-theme="light"] {
+      --bg-primary: #f4f7fb;
+      --bg-secondary: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-card-hover: #ffffff;
+      --border-color: rgba(15, 23, 42, 0.11);
+      --border-glow: rgba(2, 132, 199, 0.4);
+      --text-primary: #111827;
+      --text-secondary: #4b5567;
+      --text-muted: #727d8d;
+      --accent-primary: #0369a1;
+      --accent-secondary: #6d28d9;
+      --gradient-main: linear-gradient(135deg, #0284c7 0%, #7c3aed 100%);
+      --shadow-card: 0 12px 35px -10px rgba(15, 23, 42, 0.16);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.09), transparent 24rem),
+        radial-gradient(circle at 85% 80%, rgba(167, 139, 250, 0.07), transparent 28rem),
+        var(--bg-primary);
+    }
+
+    body[data-theme="light"] .header.scrolled,
+    body[data-theme="light"] .footer {
+      background: rgba(248, 250, 252, 0.92);
+    }
+
+    body[data-theme="light"] .nav-menu {
+      background: rgba(248, 250, 252, 0.98);
+    }
+
+    body[data-theme="light"] .form-group input,
+    body[data-theme="light"] .form-group textarea,
+    body[data-theme="light"] .project-status {
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    body[data-theme="light"] .btn-outline {
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    body[data-theme="light"] .project-thumb {
+      background: #e8edf5;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      letter-spacing: normal;
+    }
+
+    html[lang="ar"] .section-title {
+      padding-inline: 0.18em;
+      color: transparent;
+      background: var(--gradient-main);
+      background-clip: text;
+      -webkit-background-clip: text;
+      line-height: 1.65;
+    }
+
+    html[lang="ar"] .section-title::before {
+      content: '✦';
+      position: absolute;
+      inset-inline-end: -0.95em;
+      top: 50%;
+      color: var(--accent-primary);
+      font-size: 0.42em;
+      line-height: 1;
+      text-shadow: 0 0 14px var(--border-glow);
+      transform: translateY(-50%);
+      animation: arabic-title-spark 2.4s ease-in-out infinite;
+    }
+
+    @keyframes arabic-title-spark {
+      0%,
+      100% {
+        opacity: 0.72;
+        transform: translateY(-50%) rotate(0) scale(0.9);
+      }
+
+      50% {
+        opacity: 1;
+        transform: translateY(-55%) rotate(16deg) scale(1.12);
+      }
+    }
+
+    html[dir="rtl"] .timeline {
+      border-left: 0;
+      border-right: 2px solid rgba(56, 189, 248, 0.25);
+      padding-left: 0;
+      padding-right: 24px;
+    }
+
+    html[dir="rtl"] .timeline-item::before {
+      left: auto;
+      right: -32px;
+    }
+
+    html[dir="rtl"] .skill-list li {
+      padding-left: 0;
+      padding-right: 18px;
+    }
+
+    html[dir="rtl"] .skill-list li::before {
+      left: auto;
+      right: 0;
+    }
+
+    html[dir="rtl"] .project-role {
+      padding-left: 0;
+      padding-right: 12px;
+      border-left: 0;
+      border-right: 2px solid var(--accent-primary);
+    }
+
+    html[dir="rtl"] .typing-cue {
+      margin-right: 0;
+      margin-left: 12px;
+      direction: ltr;
+    }
+
+    html[dir="rtl"] .nav-logo,
+    html[dir="rtl"] .gradient-text {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    html[dir="rtl"] .highlight-card:hover,
+    html[dir="rtl"] .contact-card:hover {
+      transform: translateX(-6px);
+    }
+
+    html[dir="rtl"] .scroll-progress {
+      left: auto;
+      right: 0;
+    }
+
     a {
       text-decoration: none;
       color: inherit;
@@ -121,16 +255,6 @@
     .section-header {
       text-align: center;
       margin-bottom: 56px;
-    }
-
-    .section-subtitle {
-      display: inline-block;
-      font-family: var(--font-code);
-      font-size: 0.85rem;
-      color: var(--accent-primary);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
     }
 
     .section-title {
@@ -256,14 +380,18 @@
     }
 
     .nav-link {
+      display: inline-flex;
+      align-items: center;
       font-size: 0.93rem;
       font-weight: 500;
       color: var(--text-secondary);
       position: relative;
+      padding: 8px 5px;
       transition: var(--transition);
     }
 
     .nav-link:hover,
+    .nav-link:focus-visible,
     .nav-link.active-link {
       color: var(--text-primary);
     }
@@ -271,24 +399,65 @@
     .nav-link::after {
       content: '';
       position: absolute;
-      left: 0;
-      bottom: -6px;
-      width: 0;
+      left: 10%;
+      right: 10%;
+      bottom: 1px;
       height: 2px;
+      border-radius: 99px;
       background: var(--gradient-main);
-      border-radius: 2px;
-      transition: width 0.3s ease;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.3s cubic-bezier(0.2, 0.75, 0.25, 1);
     }
 
     .nav-link:hover::after,
+    .nav-link:focus-visible::after,
     .nav-link.active-link::after {
-      width: 100%;
+      transform: scaleX(1);
+    }
+
+    .nav-link:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .nav-link:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 3px;
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
       gap: 14px;
+    }
+
+    .utility-toggle {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font: 700 0.78rem var(--font-main);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .utility-toggle:hover,
+    .utility-toggle:focus-visible {
+      color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .utility-toggle:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 3px;
     }
 
     .nav-toggle,
@@ -322,20 +491,54 @@
     }
 
     .status-badge {
+      position: relative;
+      isolation: isolate;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 7px 15px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      gap: 11px;
+      padding: 10px 18px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      background:
+        linear-gradient(var(--bg-primary), var(--bg-primary)) padding-box,
+        linear-gradient(115deg, rgba(56, 189, 248, 0.75), rgba(167, 139, 250, 0.3), rgba(56, 189, 248, 0.7)) border-box;
       color: var(--accent-primary);
       font-size: 0.83rem;
-      font-weight: 500;
+      font-weight: 600;
       margin-bottom: 22px;
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.1);
+      animation: badgeEnter 0.8s cubic-bezier(0.2, 0.75, 0.25, 1) both, badgeGlow 4s ease-in-out 0.8s infinite;
+      overflow: hidden;
+    }
+
+    .status-badge::after {
+      content: '';
+      position: absolute;
+      inset: -20% auto -20% -45%;
+      width: 35%;
+      z-index: -1;
+      background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.16), transparent);
+      transform: skewX(-20deg);
+      animation: badgeShine 5s ease-in-out 1s infinite;
+    }
+
+    @keyframes badgeEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes badgeGlow {
+      0%, 100% { box-shadow: 0 10px 28px rgba(56, 189, 248, 0.1); }
+      50% { box-shadow: 0 12px 32px rgba(56, 189, 248, 0.2); }
+    }
+
+    @keyframes badgeShine {
+      0%, 72%, 100% { left: -45%; }
+      38% { left: 120%; }
     }
 
     .status-dot {
+      position: relative;
       width: 8px;
       height: 8px;
       border-radius: 50%;
@@ -344,9 +547,23 @@
       animation: pulseDot 1.8s infinite;
     }
 
+    .status-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border: 1px solid rgba(34, 197, 94, 0.55);
+      border-radius: 50%;
+      animation: pulseRing 1.8s ease-out infinite;
+    }
+
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.65); opacity: 0.8; }
+      100% { transform: scale(1.8); opacity: 0; }
     }
 
     .hero-title {
@@ -371,9 +588,26 @@
       min-height: 32px;
     }
 
-    .code-tag {
+    .typing-cue {
+      display: inline-flex;
+      align-items: center;
+      margin-right: 12px;
       color: var(--accent-primary);
-      margin-right: 6px;
+      vertical-align: middle;
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.45));
+    }
+
+    .typing-arrow {
+      display: inline-block;
+      font-family: var(--font-main);
+      font-size: 1.55em;
+      line-height: 1;
+      animation: arrowShoot 1.35s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    @keyframes arrowShoot {
+      0%, 100% { opacity: 0.65; transform: translateX(-4px); }
+      55% { opacity: 1; transform: translateX(7px); }
     }
 
     .cursor {
@@ -469,30 +703,55 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: floatProfile 5s ease-in-out infinite;
       transition: transform 0.2s ease-out;
     }
 
-    @keyframes floatProfile {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-12px); }
+    .profile-wrapper[role="button"] {
+      cursor: pointer;
+    }
+
+    .profile-wrapper:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 18px;
+      border-radius: 28px;
     }
 
     .profile-ring {
       position: absolute;
-      inset: -6px;
-      border-radius: 28px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.7), rgba(167, 139, 250, 0.3), rgba(56, 189, 248, 0.7));
-      background-size: 200% 200%;
-      animation: ringShimmer 6s ease infinite;
+      inset: -8px;
+      border-radius: 30px;
+      background: conic-gradient(from 0deg, rgba(56, 189, 248, 0.12), #38bdf8, rgba(167, 139, 250, 0.2), #a78bfa, rgba(56, 189, 248, 0.12));
+      animation: frameOrbit 7s linear infinite;
       filter: blur(1px);
       z-index: 0;
+      transition: inset 0.45s cubic-bezier(0.2, 0.75, 0.25, 1), filter 0.45s ease;
     }
 
-    @keyframes ringShimmer {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    .profile-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: -16px;
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      border-radius: 34px;
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.1), inset 0 0 24px rgba(167, 139, 250, 0.06);
+      pointer-events: none;
+      transition: inset 0.45s ease, border-color 0.45s ease, transform 0.7s ease;
+    }
+
+    @keyframes frameOrbit {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes frameBurst {
+      0% { transform: rotate(0) scale(1); filter: blur(1px); }
+      45% { transform: rotate(150deg) scale(1.055); filter: blur(0); }
+      100% { transform: rotate(360deg) scale(1); filter: blur(1px); }
+    }
+
+    @keyframes profileTap {
+      0%, 100% { transform: scale(1); }
+      35% { transform: scale(1.07) rotate(1deg); }
+      70% { transform: scale(0.985) rotate(-0.5deg); }
     }
 
     .profile-card {
@@ -502,9 +761,10 @@
       height: 100%;
       border-radius: 24px;
       overflow: hidden;
-      background: #182338;
+      background: var(--bg-secondary);
       border: 2px solid rgba(255, 255, 255, 0.08);
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      transition: transform 0.5s cubic-bezier(0.2, 0.75, 0.25, 1), border-color 0.5s ease, box-shadow 0.5s ease;
     }
 
     .profile-img {
@@ -516,7 +776,32 @@
     }
 
     .profile-wrapper:hover .profile-img {
-      transform: scale(1.04);
+      transform: scale(1.08);
+    }
+
+    .profile-wrapper:hover .profile-ring {
+      inset: -13px;
+      filter: blur(0);
+      animation-duration: 2.2s;
+    }
+
+    .profile-wrapper:hover::before {
+      inset: -21px;
+      border-color: rgba(167, 139, 250, 0.52);
+      transform: rotate(5deg);
+    }
+
+    .profile-wrapper:hover .profile-card {
+      border-color: rgba(125, 211, 252, 0.4);
+      box-shadow: 0 30px 65px -12px rgba(0, 0, 0, 0.72), 0 0 28px rgba(56, 189, 248, 0.14);
+    }
+
+    .profile-wrapper.photo-animate .profile-ring {
+      animation: frameBurst 0.85s cubic-bezier(0.2, 0.75, 0.25, 1);
+    }
+
+    .profile-wrapper.photo-animate .profile-card {
+      animation: profileTap 0.72s cubic-bezier(0.2, 0.75, 0.25, 1);
     }
 
     .profile-fallback {
@@ -533,52 +818,6 @@
     .profile-fallback span {
       font-size: 3.5rem;
       font-weight: 800;
-    }
-
-    /* Floating Tech Badges */
-    .floating-badge {
-      position: absolute;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.9);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .floating-badge i {
-      color: var(--accent-primary);
-      font-size: 1rem;
-    }
-
-    .badge-1 {
-      top: 22px;
-      left: -28px;
-      animation: floatBadge 4s ease-in-out infinite;
-    }
-
-    .badge-2 {
-      bottom: 30px;
-      right: -28px;
-      animation: floatBadge 4.6s ease-in-out infinite 0.5s;
-    }
-
-    .badge-3 {
-      bottom: -14px;
-      left: 24px;
-      animation: floatBadge 5.2s ease-in-out infinite 1s;
-    }
-
-    @keyframes floatBadge {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
     }
 
     /* ==================== ABOUT SECTION ==================== */
@@ -937,11 +1176,6 @@
       transform: translateY(-4px);
     }
 
-    .cert-placeholder {
-      border-style: dashed;
-      opacity: 0.8;
-    }
-
     .cert-badge {
       width: 44px;
       height: 44px;
@@ -973,38 +1207,44 @@
     }
 
     /* ==================== PROJECTS SECTION ==================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+      gap: 24px;
+    }
+
     .project-filters {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 36px;
+      margin: -20px 0 36px;
     }
 
     .filter-btn {
-      padding: 8px 20px;
-      border-radius: 99px;
+      padding: 9px 18px;
+      border-radius: 999px;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font: 600 0.9rem var(--font-main);
       cursor: pointer;
       transition: var(--transition);
     }
 
     .filter-btn:hover,
+    .filter-btn:focus-visible,
     .filter-btn.active {
       background: var(--gradient-main);
       color: #06101e;
       border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.2);
     }
 
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 24px;
+    .filter-btn:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 3px;
     }
 
     .project-card {
@@ -1029,30 +1269,21 @@
 
     .project-thumb {
       position: relative;
-      height: 190px;
-      background: linear-gradient(135deg, #131f38 0%, #1d2f52 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0b0b0c;
       border-bottom: 1px solid var(--border-color);
     }
 
-    .project-thumb-overlay {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      color: var(--accent-primary);
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.2, 0.75, 0.25, 1);
     }
 
-    .project-thumb-overlay i {
-      font-size: 2.3rem;
-    }
-
-    .project-thumb-overlay span {
-      font-family: var(--font-code);
-      font-size: 0.85rem;
-      color: var(--text-secondary);
+    .project-card:hover .project-thumb img {
+      transform: scale(1.055);
     }
 
     .project-status {
@@ -1066,6 +1297,24 @@
       background: rgba(9, 14, 26, 0.75);
       border: 1px solid rgba(56, 189, 248, 0.3);
       color: var(--accent-primary);
+      backdrop-filter: blur(8px);
+    }
+
+    .project-role {
+      padding-left: 12px;
+      border-left: 2px solid var(--accent-primary);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .project-role strong {
+      display: block;
+      color: var(--accent-primary);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
     }
 
     .project-body {
@@ -1376,12 +1625,12 @@
     /* ==================== SCROLL REVEAL ANIMATION ==================== */
     .reveal {
       opacity: 0;
-      transform: translateY(38px) scale(0.985);
-      filter: blur(5px);
+      transform: translateY(46px) scale(0.97);
+      filter: blur(7px);
       transition:
-        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.75s ease;
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.8s ease;
     }
 
     .reveal.active {
@@ -1390,9 +1639,13 @@
       filter: blur(0);
     }
 
-    .reveal:nth-of-type(2) { transition-delay: 0.08s; }
-    .reveal:nth-of-type(3) { transition-delay: 0.16s; }
-    .reveal:nth-of-type(4) { transition-delay: 0.24s; }
+    .project-card.reveal.active:hover {
+      transform: translateY(-8px) scale(1.01);
+    }
+
+    .projects-grid .project-card:nth-child(2) { transition-delay: 0.12s; }
+    .projects-grid .project-card:nth-child(3) { transition-delay: 0.24s; }
+    .projects-grid .project-card:nth-child(4) { transition-delay: 0.36s; }
 
     /* ==================== PAGE & SCROLL PROGRESS ==================== */
     .scroll-progress {
@@ -1451,6 +1704,10 @@
         gap: 18px;
       }
 
+      .nav-actions {
+        gap: 8px;
+      }
+
       .hero-container {
         gap: 32px;
       }
@@ -1501,6 +1758,11 @@
 
       .nav-toggle {
         display: block;
+      }
+
+      .utility-toggle {
+        width: 38px;
+        height: 38px;
       }
 
       .nav-menu {
@@ -1560,14 +1822,6 @@
         height: 350px;
       }
 
-      .badge-1 {
-        left: -18px;
-      }
-
-      .badge-2 {
-        right: -18px;
-      }
-
       .projects-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1613,14 +1867,6 @@
         height: 125px;
       }
 
-      .badge-1 {
-        left: -12px;
-      }
-
-      .badge-2 {
-        right: -12px;
-      }
-
       .projects-grid {
         grid-template-columns: 1fr;
       }
@@ -1643,14 +1889,6 @@
         font-size: clamp(2rem, 9vw, 3rem);
       }
 
-      .floating-badge {
-        font-size: 0.74rem;
-        padding: 8px 10px;
-      }
-
-      .project-filters {
-        flex-wrap: wrap;
-      }
     }
 
     @media (max-width: 480px) {
@@ -1666,16 +1904,22 @@
         font-size: 1.05rem;
       }
 
+      .nav-actions {
+        gap: 6px;
+      }
+
+      .utility-toggle {
+        width: 35px;
+        height: 35px;
+        border-radius: 10px;
+      }
+
       .section {
         padding: 56px 0;
       }
 
       .section-title {
         font-size: 1.75rem;
-      }
-
-      .section-subtitle {
-        font-size: 0.76rem;
       }
 
       .hero {
@@ -1685,6 +1929,18 @@
 
       .hero-title {
         font-size: clamp(1.72rem, 9.2vw, 2.35rem);
+      }
+
+      .status-badge {
+        max-width: 100%;
+        padding: 9px 12px;
+        font-size: 0.76rem;
+        line-height: 1.45;
+        text-align: start;
+      }
+
+      html[dir="rtl"] .timeline-item::before {
+        right: -26px;
       }
 
       .hero-subtitle {
@@ -1713,10 +1969,6 @@
       .profile-wrapper {
         width: 220px;
         height: 270px;
-      }
-
-      .floating-badge {
-        display: none;
       }
 
       .about-card,
@@ -1920,6 +2172,10 @@
       </div>
 
       <div class="nav-actions">
+        <button class="utility-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+          <i class="fas fa-sun" id="theme-icon" aria-hidden="true"></i>
+        </button>
+        <button class="utility-toggle language-toggle" id="language-toggle" type="button" aria-label="Switch language to Arabic" title="Switch language to Arabic">عربي</button>
         <a href="#contact" class="btn btn-sm btn-primary hide-mobile">Hire Me</a>
         <button class="nav-toggle" id="nav-toggle" aria-label="Open Menu">
           <i class="fas fa-bars"></i>
@@ -1944,7 +2200,7 @@
           </h1>
 
           <h2 class="hero-subtitle">
-            <span class="code-tag">&gt;_</span>
+            <span class="typing-cue" aria-hidden="true"><span class="typing-arrow">➜</span></span>
             <span id="typing-text"></span><span class="cursor">|</span>
           </h2>
 
@@ -1984,7 +2240,7 @@
 
         <!-- Profile Image with Animated Frame -->
         <div class="hero-visual reveal">
-          <div class="profile-wrapper" id="profile-tilt">
+          <div class="profile-wrapper" id="profile-tilt" role="button" tabindex="0" aria-label="Animate profile photo">
             <div class="profile-ring"></div>
             <div class="profile-card">
               <img
@@ -1998,20 +2254,6 @@
                 <small>Ahmed Hosam Elsayad</small>
               </div>
             </div>
-
-            <!-- Floating Tech Badges -->
-            <div class="floating-badge badge-1">
-              <i class="fab fa-react"></i>
-              <span>Full Stack</span>
-            </div>
-            <div class="floating-badge badge-2">
-              <i class="fas fa-wand-magic-sparkles"></i>
-              <span>AI &amp; Vibe Coding</span>
-            </div>
-            <div class="floating-badge badge-3">
-              <i class="fas fa-pen-nib"></i>
-              <span>UI/UX Design</span>
-            </div>
           </div>
         </div>
       </div>
@@ -2021,7 +2263,6 @@
     <section class="about section" id="about">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-subtitle">Get To Know Me</span>
           <h2 class="section-title">About Me</h2>
         </div>
 
@@ -2090,7 +2331,6 @@
     <section class="skills section" id="skills">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-subtitle">What I Bring To The Table</span>
           <h2 class="section-title">My Skills</h2>
         </div>
 
@@ -2199,7 +2439,6 @@
     <section class="education section" id="education">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-subtitle">Academic Background &amp; Credentials</span>
           <h2 class="section-title">Education &amp; Certificates</h2>
         </div>
 
@@ -2244,26 +2483,15 @@
                   <p>AI-assisted software development, smart prompting, and rapid application building.</p>
                 </div>
               </div>
-
-              <!-- Placeholder Certificate 2 -->
-              <div class="cert-card cert-placeholder">
-                <div class="cert-badge"><i class="fas fa-plus"></i></div>
+              <div class="cert-card">
+                <div class="cert-badge"><i class="fas fa-pen-ruler"></i></div>
                 <div class="cert-info">
-                  <span class="cert-tag">Ready to Add</span>
-                  <h4>Full Stack / UI-UX Certificate</h4>
-                  <p>Space reserved for upcoming certificates &amp; verified credentials.</p>
+                  <span class="cert-tag">Completed</span>
+                  <h4>Web Design Course</h4>
+                  <p>Web design fundamentals, page layout, visual hierarchy, and user-focused interfaces.</p>
                 </div>
               </div>
 
-              <!-- Placeholder Certificate 3 -->
-              <div class="cert-card cert-placeholder">
-                <div class="cert-badge"><i class="fas fa-plus"></i></div>
-                <div class="cert-info">
-                  <span class="cert-tag">Ready to Add</span>
-                  <h4>Additional Achievement</h4>
-                  <p>More courses and professional certifications will be added here soon.</p>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -2274,91 +2502,51 @@
     <section class="projects section" id="projects">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-subtitle">My Recent Work</span>
           <h2 class="section-title">Projects</h2>
         </div>
 
-        <!-- Project Filters -->
-        <div class="project-filters reveal">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="fullstack">Full Stack</button>
-          <button class="filter-btn" data-filter="uiux">UI/UX</button>
-          <button class="filter-btn" data-filter="ai">AI Powered</button>
+        <div class="project-filters reveal" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects</button>
+          <button type="button" class="filter-btn" data-filter="embedded" aria-pressed="false">Embedded Systems</button>
         </div>
 
-        <!-- Projects Grid -->
         <div class="projects-grid">
-          <!-- Project 1 -->
-          <article class="project-card reveal" data-category="fullstack">
+          <article class="project-card reveal" data-category="embedded">
             <div class="project-thumb">
-              <div class="project-thumb-overlay">
-                <i class="fas fa-layer-group"></i>
-                <span>Full Stack Project Slot</span>
-              </div>
-              <span class="project-status">Coming Soon</span>
+              <img src="1.jpeg" alt="University smart parking prototype with entry display and marked parking bays" loading="lazy" />
+              <span class="project-status">Graduation Project · A+</span>
             </div>
             <div class="project-body">
-              <h3>Modern Full Stack Web App</h3>
+              <h3>AI-Powered University Smart Parking</h3>
               <p>
-                A responsive web application built with React.js, Back-End APIs, and database integration. Space ready for project link &amp; preview.
+                An intelligent campus parking system that uses a camera-based AI model to identify available spaces and send live updates to a mobile app. Drivers can reserve a space and get directions to the nearest available bay, while sensor-controlled entry and exit gates manage access and occupancy. Dedicated gate displays welcome drivers and show parking availability.
+              </p>
+              <p class="project-role">
+                <strong>My contribution</strong>
+                Assembled the physical prototype and programmed the ESP32 and connected components.
               </p>
               <div class="project-tech">
-                <span>React.js</span><span>Node / API</span><span>Database</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/ahmedellsayad" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <i class="fab fa-github"></i> GitHub Profile
-                </a>
+                <span>ESP32</span><span>AI Camera</span><span>Embedded Systems</span><span>IoT</span><span>Gate Automation</span><span>Mobile App</span>
               </div>
             </div>
           </article>
 
-          <!-- Project 2 -->
-          <article class="project-card reveal" data-category="uiux">
+          <article class="project-card reveal" data-category="embedded">
             <div class="project-thumb">
-              <div class="project-thumb-overlay">
-                <i class="fas fa-desktop"></i>
-                <span>UI/UX &amp; Front-End Slot</span>
-              </div>
-              <span class="project-status">Coming Soon</span>
+              <img src="2.jpeg" alt="Motion-tracking radar prototype with sensor modules and display" loading="lazy" />
+              <span class="project-status">Embedded Systems</span>
             </div>
             <div class="project-body">
-              <h3>Interactive UI/UX Web Platform</h3>
+              <h3>Motion-Tracking Radar &amp; Speed Monitor</h3>
               <p>
-                Designed with a focus on clean aesthetics, smooth animations, and intuitive user experience across desktop and mobile devices.
+                A motion-detection system that monitors a configurable zone, detects moving objects, and displays their speed. An audible buzzer increases in intensity as an object gets closer, providing a clear proximity alert.
+              </p>
+              <p class="project-role">
+                <strong>My contribution</strong>
+                Designed and built the complete project, including component assembly, system programming, and integration.
               </p>
               <div class="project-tech">
-                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>UI/UX</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/ahmedellsayad" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <i class="fab fa-github"></i> GitHub Profile
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 3 -->
-          <article class="project-card reveal" data-category="ai">
-            <div class="project-thumb">
-              <div class="project-thumb-overlay">
-                <i class="fas fa-brain"></i>
-                <span>AI &amp; Vibe Coding Slot</span>
-              </div>
-              <span class="project-status">Coming Soon</span>
-            </div>
-            <div class="project-body">
-              <h3>AI-Integrated Smart Solution</h3>
-              <p>
-                Built using modern AI workflows and Vibe Coding techniques to solve real-world problems with high efficiency and clean architecture.
-              </p>
-              <div class="project-tech">
-                <span>AI Tools</span><span>JavaScript</span><span>Vibe Coding</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/ahmedellsayad" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <i class="fab fa-github"></i> GitHub Profile
-                </a>
+                <span>Embedded Systems</span><span>Motion Detection</span><span>Speed Measurement</span><span>Buzzer Alerts</span><span>Display Integration</span>
               </div>
             </div>
           </article>
@@ -2370,7 +2558,6 @@
     <section class="contact section" id="contact">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-subtitle">Let's Build Something Together</span>
           <h2 class="section-title">Contact Me</h2>
         </div>
 
@@ -2450,7 +2637,7 @@
 
   <!-- Footer -->
   <footer class="footer">
-    <div class="container footer-content">
+    <div class="container footer-content reveal">
       <div class="footer-brand">
         <a href="#home" class="nav-logo">
           <span class="logo-bracket">&lt;</span>Ahmed<span class="logo-accent">.dev</span><span class="logo-bracket">/&gt;</span>
@@ -2477,6 +2664,238 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      const translations = {
+        "Home": "الرئيسية",
+        "About": "نبذة عني",
+        "Skills": "المهارات",
+        "Education & Certificates": "التعليم والشهادات",
+        "Projects": "المشاريع",
+        "Contact": "تواصل معي",
+        "Hire Me": "وظفني",
+        "Available for Freelance & Full-Time Opportunities": "متاح للعمل الحر والوظائف بدوام كامل",
+        "Hi, I'm": "مرحباً، أنا",
+        "Full Stack Developer": "مطور ويب متكامل",
+        "Passionate Full Stack Developer combining modern web technologies, intuitive UI/UX design, and AI-powered workflows to build impactful, user-friendly digital solutions.": "مطور ويب متكامل شغوف، أجمع بين تقنيات الويب الحديثة وتصميم واجهات وتجارب استخدام سهلة وأدوات التطوير الذكية لبناء حلول رقمية مؤثرة وسهلة الاستخدام.",
+        "Contact Me": "تواصل معي",
+        "View Projects": "شاهد المشاريع",
+        "Connect directly:": "تواصل معي مباشرة:",
+        "About Me": "نبذة عني",
+        "Who I Am": "من أنا",
+        "I am a passionate": "أنا",
+        "with a strong interest in building modern, responsive, and user-friendly web applications. I work across both Front-End and Back-End development, combining technical skills with creative thinking to turn ideas into practical digital solutions.": "وأهتم ببناء تطبيقات ويب حديثة ومتجاوبة وسهلة الاستخدام. أعمل في تطوير الواجهات الأمامية والخلفية، وأجمع بين المهارات التقنية والتفكير الإبداعي لتحويل الأفكار إلى حلول رقمية عملية.",
+        "I am always eager to learn new technologies, improve my skills, and take on new challenges. I enjoy working on projects that allow me to combine development, design, and modern AI tools to deliver valuable solutions.": "أحرص دائماً على تعلم تقنيات جديدة وتطوير مهاراتي وخوض تحديات مختلفة. أستمتع بالمشاريع التي تجمع بين البرمجة والتصميم والأدوات الحديثة لتقديم حلول ذات قيمة.",
+        "My Goal": "هدفي",
+        "To continuously grow as a Full Stack Developer, contribute to meaningful projects, and build digital experiences that make a difference.": "مواصلة التطور كمطور ويب متكامل، والمساهمة في مشاريع مفيدة، وبناء تجارب رقمية تصنع فرقاً.",
+        "Full Stack Development": "تطوير الويب المتكامل",
+        "Front-End with React.js & Back-End logic, APIs, and databases.": "واجهات أمامية باستخدام React.js، ومنطق خلفي وواجهات API وقواعد بيانات.",
+        "UI/UX Design": "تصميم واجهات وتجربة المستخدم",
+        "Modern, intuitive interfaces focused on real user needs.": "واجهات حديثة وسهلة تركز على احتياجات المستخدم الفعلية.",
+        "AI & Vibe Coding": "أدوات الذكاء الاصطناعي والبرمجة المساعدة",
+        "Accelerating problem-solving and code quality using modern AI tools.": "تسريع حل المشكلات وتحسين جودة الكود باستخدام أدوات حديثة.",
+        "Creative Mindset": "تفكير إبداعي",
+        "Detail-oriented, fast learner, and collaborative team player.": "اهتمام بالتفاصيل، وسرعة في التعلم، وروح تعاون ضمن الفريق.",
+        "My Skills": "مهاراتي",
+        "Web Development": "تطوير الويب",
+        "Front-End Development using HTML, CSS, JavaScript, and React.js.": "تطوير الواجهات الأمامية باستخدام HTML وCSS وJavaScript وReact.js.",
+        "Back-End Development and working with server-side logic, APIs, and databases.": "تطوير الواجهات الخلفية والعمل مع منطق الخادم وواجهات API وقواعد البيانات.",
+        "Building responsive, interactive, and functional web applications.": "بناء تطبيقات ويب متجاوبة وتفاعلية وعملية.",
+        "Using Git and GitHub for version control and project management.": "استخدام Git وGitHub لإدارة الإصدارات والمشاريع.",
+        "Creating modern and attractive user interfaces.": "إنشاء واجهات مستخدم حديثة وجذابة.",
+        "Designing user-friendly and intuitive experiences.": "تصميم تجارب استخدام واضحة وسهلة.",
+        "Understanding user needs and transforming ideas into effective designs.": "فهم احتياجات المستخدم وتحويل الأفكار إلى تصميمات فعالة.",
+        "Artificial Intelligence & Vibe Coding": "الذكاء الاصطناعي والبرمجة بمساعدة الأدوات الحديثة",
+        "Completed a Vibe Coding course.": "أتممت دورة في البرمجة بمساعدة أدوات الذكاء الاصطناعي.",
+        "Experienced in using AI-powered tools to support and accelerate the development process.": "لدي خبرة في استخدام الأدوات الذكية لدعم وتسريع عملية التطوير.",
+        "Using AI for problem-solving, generating ideas, improving code, and increasing productivity.": "استخدام الأدوات الذكية لحل المشكلات وتوليد الأفكار وتحسين الكود وزيادة الإنتاجية.",
+        "Interested in exploring new AI technologies and integrating them into real-world applications.": "مهتم باستكشاف التقنيات الحديثة ودمجها في تطبيقات عملية.",
+        "Embedded Systems": "الأنظمة المضمنة",
+        "Experience working with Embedded Systems concepts and hardware-software integration.": "خبرة في مفاهيم الأنظمة المضمنة والربط بين الأجهزة والبرمجيات.",
+        "Developed a graduation project combining coding and embedded components.": "نفذت مشروع تخرج يجمع بين البرمجة ومكونات الأنظمة المضمنة.",
+        "Comfortable solving problems across software logic, electronics, and system interaction.": "أجيد حل المشكلات المتعلقة بمنطق البرمجيات والإلكترونيات وتفاعل الأنظمة.",
+        "Microsoft Office": "برامج Microsoft Office",
+        "Good knowledge of Microsoft Word, Excel, and PowerPoint.": "إجادة جيدة لبرامج Microsoft Word وExcel وPowerPoint.",
+        "Preparing professional documents and presentations.": "إعداد المستندات والعروض التقديمية الاحترافية.",
+        "Organizing data and handling different office-related tasks.": "تنظيم البيانات وإنجاز مختلف المهام المكتبية.",
+        "Personal Skills": "المهارات الشخصية",
+        "Problem Solving & Analytical Thinking": "حل المشكلات والتفكير التحليلي",
+        "Creativity & Attention to Detail": "الإبداع والاهتمام بالتفاصيل",
+        "Fast Learning & Adaptability": "سرعة التعلم والقدرة على التكيف",
+        "Teamwork & Collaboration": "العمل الجماعي والتعاون",
+        "Time Management": "إدارة الوقت",
+        "Education & Certificates": "التعليم والشهادات",
+        "Education": "التعليم",
+        "Graduated": "خريج",
+        "Bachelor of Computer Science": "بكالوريوس علوم الحاسب",
+        "Damietta University - Faculty of Computers and Artificial Intelligence": "جامعة دمياط - كلية الحاسبات والذكاء الاصطناعي",
+        "Graduated with Good overall grade. I have practical experience in Embedded Systems, combining hardware knowledge with strong software and coding skills.": "تخرجت بتقدير جيد، ولدي خبرة عملية في الأنظمة المضمنة تجمع بين فهم المكونات والمهارات القوية في البرمجة وتطوير البرمجيات.",
+        "Good Grade": "التقدير: جيد",
+        "Graduation Project A+": "مشروع التخرج: A+",
+        "Coding + Embedded": "برمجة وأنظمة مضمنة",
+        "Certificates": "الشهادات",
+        "Completed": "مكتمل",
+        "Vibe Coding Course": "دورة البرمجة بمساعدة الأدوات الذكية",
+        "AI-assisted software development, smart prompting, and rapid application building.": "تطوير البرمجيات بمساعدة الأدوات الذكية، وكتابة الأوامر بفعالية، وبناء التطبيقات بسرعة.",
+        "Web Design Course": "دورة تصميم الويب",
+        "Web design fundamentals, page layout, visual hierarchy, and user-focused interfaces.": "أساسيات تصميم الويب وتنسيق الصفحات والتسلسل البصري وتصميم واجهات تركز على المستخدم.",
+        "All Projects": "كل المشاريع",
+        "Graduation Project · A+": "مشروع التخرج · A+",
+        "AI-Powered University Smart Parking": "نظام مواقف جامعي ذكي مدعوم بالذكاء الاصطناعي",
+        "An intelligent campus parking system that uses a camera-based AI model to identify available spaces and send live updates to a mobile app. Drivers can reserve a space and get directions to the nearest available bay, while sensor-controlled entry and exit gates manage access and occupancy. Dedicated gate displays welcome drivers and show parking availability.": "نظام ذكي لمواقف الجامعة يستخدم نموذجاً للذكاء الاصطناعي عبر الكاميرا لتحديد الأماكن المتاحة وإرسال تحديثات مباشرة إلى تطبيق الهاتف. يمكن للسائق حجز مكان والحصول على توجيه لأقرب موقف متاح، بينما تنظم بوابتا الدخول والخروج حركة السيارات باستخدام الحساسات. وتعرض الشاشات ترحيباً بالسائقين ومعلومات عن المواقف المتاحة.",
+        "My contribution": "دوري في المشروع",
+        "Assembled the physical prototype and programmed the ESP32 and connected components.": "توليت تجميع وتركيب النموذج العملي وبرمجة لوحة ESP32 والمكونات المتصلة بها.",
+        "Motion-Tracking Radar & Speed Monitor": "رادار لتتبع الحركة وقياس السرعة",
+        "A motion-detection system that monitors a configurable zone, detects moving objects, and displays their speed. An audible buzzer increases in intensity as an object gets closer, providing a clear proximity alert.": "نظام لرصد الحركة داخل نطاق قابل للتحديد، واكتشاف الأجسام المتحركة وعرض سرعتها. تزداد شدة صوت التنبيه كلما اقترب الجسم، لتوفير إنذار واضح عن المسافة.",
+        "Designed and built the complete project, including component assembly, system programming, and integration.": "نفذت المشروع بالكامل، بما يشمل تجميع المكونات وبرمجة النظام ودمج أجزائه.",
+        "Contact Me": "تواصل معي",
+        "Get in Touch Directly": "تواصل معي مباشرة",
+        "Looking for a dedicated Full Stack Developer for your next project or team? Reach out directly via WhatsApp, Email, or check my code on GitHub.": "هل تبحث عن مطور ويب متكامل لمشروعك أو فريقك؟ تواصل معي عبر واتساب أو البريد الإلكتروني، أو اطلع على أعمالي في GitHub.",
+        "WhatsApp": "واتساب",
+        "Gmail": "البريد الإلكتروني",
+        "GitHub": "GitHub",
+        "Send a Message": "أرسل رسالة",
+        "Your Name": "اسمك",
+        "Enter your name": "اكتب اسمك",
+        "Your Email": "بريدك الإلكتروني",
+        "Project Details / Message": "تفاصيل المشروع / الرسالة",
+        "Tell me about your project or inquiry...": "اكتب تفاصيل مشروعك أو استفسارك...",
+        "Send via Email": "إرسال عبر البريد",
+        "Send via WhatsApp": "إرسال عبر واتساب",
+        "Full Stack Developer • UI/UX • AI & Vibe Coding": "مطور ويب متكامل • تصميم واجهات • تطوير بمساعدة الأدوات الذكية",
+        "All rights reserved.": "جميع الحقوق محفوظة.",
+        "Ahmed Hosam Elsayad. All rights reserved.": "أحمد حسام السيد. جميع الحقوق محفوظة.",
+        "Back to top": "العودة إلى الأعلى",
+        "Please enter at least 2 characters for your name.": "اكتب اسمك بحرفين على الأقل.",
+        "Please enter your email address.": "اكتب بريدك الإلكتروني.",
+        "Please enter a valid email, for example name@example.com.": "اكتب بريداً إلكترونياً صحيحاً، مثل name@example.com.",
+        "Please enter a valid email or leave this field empty.": "اكتب بريداً إلكترونياً صحيحاً أو اترك الحقل فارغاً.",
+        "Please describe your message in at least 10 characters.": "اكتب رسالتك في 10 أحرف على الأقل.",
+        "Please review the highlighted fields before continuing.": "راجع الحقول المحددة قبل المتابعة.",
+        "Opening your email app to send the message...": "جارٍ فتح تطبيق البريد لإرسال رسالتك...",
+        "Opening WhatsApp chat...": "جارٍ فتح محادثة واتساب..."
+      };
+
+      const originalTextNodes = new WeakMap();
+      const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const parentTag = node.parentElement ? node.parentElement.tagName : '';
+          return parentTag === 'SCRIPT' || parentTag === 'STYLE'
+            ? NodeFilter.FILTER_REJECT
+            : NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      function getPreference(key, fallback) {
+        try {
+          return localStorage.getItem(key) || fallback;
+        } catch (error) {
+          console.warn(`Could not read the ${key} preference.`, error);
+          return fallback;
+        }
+      }
+
+      function savePreference(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch (error) {
+          console.warn(`Could not save the ${key} preference.`, error);
+        }
+      }
+
+      let language = getPreference('portfolio-language', 'en');
+      if (language !== 'ar' && language !== 'en') language = 'en';
+      let theme = getPreference('portfolio-theme', 'dark');
+      if (theme !== 'light' && theme !== 'dark') theme = 'dark';
+
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const languageToggle = document.getElementById('language-toggle');
+
+      function updateTheme(nextTheme) {
+        theme = nextTheme;
+        document.body.dataset.theme = theme;
+        const toLight = theme === 'dark';
+        themeIcon.className = `fas ${toLight ? 'fa-sun' : 'fa-moon'}`;
+        const label = language === 'ar'
+          ? (toLight ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن')
+          : (toLight ? 'Switch to light mode' : 'Switch to dark mode');
+        themeToggle.setAttribute('aria-label', label);
+        themeToggle.title = label;
+      }
+
+      function updateLanguage(nextLanguage) {
+        language = nextLanguage;
+        const isArabic = language === 'ar';
+        document.documentElement.lang = language;
+        document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+        document.title = isArabic
+          ? 'أحمد حسام السيد | مطور ويب متكامل | A'
+          : 'Ahmed Hosam Elsayad | Full Stack Developer | A';
+
+        textWalker.currentNode = document.body;
+        let textNode;
+        while ((textNode = textWalker.nextNode())) {
+          if (!originalTextNodes.has(textNode)) originalTextNodes.set(textNode, textNode.nodeValue);
+          const originalValue = originalTextNodes.get(textNode);
+          const text = originalValue.trim();
+          if (!text) continue;
+
+          const leading = originalValue.match(/^\s*/)[0];
+          const trailing = originalValue.match(/\s*$/)[0];
+          const translated = isArabic ? (translations[text] || text) : text;
+          textNode.nodeValue = `${leading}${translated}${trailing}`;
+        }
+
+        languageToggle.textContent = isArabic ? 'EN' : 'عربي';
+        languageToggle.setAttribute('aria-label', isArabic ? 'Change language to English' : 'Switch language to Arabic');
+        languageToggle.title = isArabic ? 'Change language to English' : 'Switch language to Arabic';
+        themeToggle.setAttribute('aria-label', language === 'ar'
+          ? (theme === 'dark' ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن')
+          : (theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'));
+        themeToggle.title = themeToggle.getAttribute('aria-label');
+        document.getElementById('nav-toggle').setAttribute('aria-label', isArabic ? 'فتح القائمة' : 'Open Menu');
+        document.getElementById('nav-close').setAttribute('aria-label', isArabic ? 'إغلاق القائمة' : 'Close Menu');
+        document.getElementById('scroll-top').setAttribute('aria-label', isArabic ? 'العودة إلى الأعلى' : 'Back to top');
+        document.querySelector('.project-filters').setAttribute('aria-label', isArabic ? 'تصفية المشاريع' : 'Filter projects');
+        document.getElementById('profile-tilt').setAttribute('aria-label', isArabic ? 'تحريك الصورة الشخصية' : 'Animate profile photo');
+        document.querySelector('.profile-img').alt = isArabic ? 'أحمد حسام السيد' : 'Ahmed Hosam Elsayad';
+        document.querySelector('.graduation-photo').alt = isArabic ? 'أحمد حسام السيد' : 'Ahmed Hosam Elsayad';
+        document.getElementById('name').placeholder = isArabic ? 'اكتب اسمك' : 'Enter your name';
+        document.getElementById('email').placeholder = isArabic ? 'name@example.com' : 'name@example.com';
+        document.getElementById('message').placeholder = isArabic ? 'اكتب تفاصيل مشروعك أو استفسارك...' : 'Tell me about your project or inquiry...';
+        document.querySelectorAll('.nav-socials-mobile a[href^="mailto:"], .footer-links a[href^="mailto:"]').forEach((link) => {
+          link.setAttribute('aria-label', isArabic ? 'البريد الإلكتروني' : 'Email');
+        });
+        document.querySelectorAll('.field-error').forEach((errorElement) => {
+          const messageKey = errorElement.dataset.messageKey;
+          if (messageKey) errorElement.textContent = isArabic ? (translations[messageKey] || messageKey) : messageKey;
+        });
+        const formFeedback = document.getElementById('form-feedback');
+        if (formFeedback.dataset.messageKey) {
+          formFeedback.textContent = isArabic
+            ? (translations[formFeedback.dataset.messageKey] || formFeedback.dataset.messageKey)
+            : formFeedback.dataset.messageKey;
+        }
+        roles = isArabic
+          ? ['مطور ويب متكامل', 'مصمم واجهات وتجربة مستخدم', 'مهتم بالأنظمة المضمنة', 'محلل مشكلات ومطور']
+          : ['Full Stack Developer', 'UI/UX Designer', 'Embedded Systems Enthusiast', 'Problem Solver & Creator'];
+        roleIndex = 0;
+        charIndex = 0;
+        isDeleting = false;
+        typingElement.textContent = '';
+        savePreference('portfolio-language', language);
+      }
+
+      themeToggle.addEventListener('click', () => {
+        updateTheme(theme === 'dark' ? 'light' : 'dark');
+        savePreference('portfolio-theme', theme);
+      });
+
+      languageToggle.addEventListener('click', () => {
+        updateLanguage(language === 'en' ? 'ar' : 'en');
+      });
+
+      updateTheme(theme);
+
       /* ==================== MOBILE NAVIGATION ==================== */
       const navMenu = document.getElementById('nav-menu');
       const navToggle = document.getElementById('nav-toggle');
@@ -2497,6 +2916,8 @@
 
       navLinks.forEach((link) => {
         link.addEventListener('click', () => {
+          navLinks.forEach((navLink) => navLink.classList.remove('active-link'));
+          link.classList.add('active-link');
           navMenu.classList.remove('show-menu');
           const transition = document.getElementById('page-transition');
           if (transition) {
@@ -2554,16 +2975,18 @@
 
       /* ==================== TYPING EFFECT ==================== */
       const typingElement = document.getElementById('typing-text');
-      const roles = [
+      let roles = [
         'Full Stack Developer',
         'UI/UX Designer',
-        'AI & Vibe Coding Enthusiast',
+        'Embedded Systems Enthusiast',
         'Problem Solver & Creator'
       ];
 
       let roleIndex = 0;
       let charIndex = 0;
       let isDeleting = false;
+
+      updateLanguage(language);
 
       function typeEffect() {
         if (!typingElement) return;
@@ -2595,6 +3018,28 @@
 
       /* ==================== 3D TILT ON PROFILE PHOTO ==================== */
       const profileWrapper = document.getElementById('profile-tilt');
+      let profileAnimationTimer;
+
+      function animateProfile() {
+        profileWrapper.classList.remove('photo-animate');
+        void profileWrapper.offsetWidth;
+        profileWrapper.classList.add('photo-animate');
+        window.clearTimeout(profileAnimationTimer);
+        profileAnimationTimer = window.setTimeout(() => {
+          profileWrapper.classList.remove('photo-animate');
+        }, 900);
+      }
+
+      if (profileWrapper) {
+        profileWrapper.addEventListener('click', animateProfile);
+        profileWrapper.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            animateProfile();
+          }
+        });
+      }
+
       if (profileWrapper && window.innerWidth > 768) {
         profileWrapper.addEventListener('mousemove', (e) => {
           const rect = profileWrapper.getBoundingClientRect();
@@ -2619,15 +3064,16 @@
 
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
-          (entries, obs) => {
+          (entries) => {
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
                 entry.target.classList.add('active');
-                obs.unobserve(entry.target);
+              } else {
+                entry.target.classList.remove('active');
               }
             });
           },
-          { threshold: 0.12 }
+          { threshold: 0.16, rootMargin: '0px 0px -24px 0px' }
         );
 
         revealElements.forEach((el) => observer.observe(el));
@@ -2635,24 +3081,23 @@
         revealElements.forEach((el) => el.classList.add('active'));
       }
 
-      /* ==================== PROJECT FILTERS ==================== */
-      const filterBtns = document.querySelectorAll('.filter-btn');
+      /* ==================== PROJECT CATEGORY FILTERS ==================== */
+      const filterButtons = document.querySelectorAll('.filter-btn');
       const projectCards = document.querySelectorAll('.project-card');
 
-      filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          filterBtns.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const filter = button.getAttribute('data-filter');
 
-          const filter = btn.getAttribute('data-filter');
+          filterButtons.forEach((filterButton) => {
+            const isActive = filterButton === button;
+            filterButton.classList.toggle('active', isActive);
+            filterButton.setAttribute('aria-pressed', String(isActive));
+          });
 
           projectCards.forEach((card) => {
-            const category = card.getAttribute('data-category');
-            if (filter === 'all' || category === filter) {
-              card.classList.remove('hide');
-            } else {
-              card.classList.add('hide');
-            }
+            const matchesFilter = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.classList.toggle('hide', !matchesFilter);
           });
         });
       });
@@ -2672,13 +3117,22 @@
         return { name, email, message };
       }
 
+      function setFeedback(message, color) {
+        feedback.dataset.messageKey = message;
+        feedback.style.color = color;
+        feedback.textContent = message
+          ? (language === 'ar' ? (translations[message] || message) : message)
+          : '';
+      }
+
       function setFieldState(input, errorElement, message) {
         input.classList.remove('is-valid', 'is-invalid');
         errorElement.textContent = '';
+        errorElement.dataset.messageKey = message;
 
         if (message) {
           input.classList.add('is-invalid');
-          errorElement.textContent = message;
+          errorElement.textContent = language === 'ar' ? (translations[message] || message) : message;
           return false;
         }
 
@@ -2723,12 +3177,11 @@
         }
 
         if (!valid) {
-          feedback.style.color = '#fb7185';
-          feedback.textContent = 'Please review the highlighted fields before continuing.';
+          setFeedback('Please review the highlighted fields before continuing.', '#fb7185');
           const firstInvalid = contactForm.querySelector('.is-invalid');
           if (firstInvalid) firstInvalid.focus();
         } else {
-          feedback.textContent = '';
+          setFeedback('', '');
         }
 
         return valid;
@@ -2743,6 +3196,7 @@
           if (input.classList.contains('is-invalid')) {
             input.classList.remove('is-invalid');
             document.getElementById(errorId).textContent = '';
+            document.getElementById(errorId).dataset.messageKey = '';
           }
         });
       });
@@ -2753,12 +3207,13 @@
           if (!validateForm(true)) return;
           const { name, email, message } = getFormValues();
 
-          const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-          const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+          const subject = encodeURIComponent(language === 'ar' ? `رسالة جديدة من ${name}` : `Portfolio Inquiry from ${name}`);
+          const body = encodeURIComponent(language === 'ar'
+            ? `الاسم: ${name}\nالبريد الإلكتروني: ${email}\n\nالرسالة:\n${message}`
+            : `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
           window.location.href = `mailto:elsayadahmed335@gmail.com?subject=${subject}&body=${body}`;
 
-          feedback.style.color = '#4ade80';
-          feedback.textContent = 'Opening your email app to send the message...';
+          setFeedback('Opening your email app to send the message...', '#4ade80');
         });
       }
 
@@ -2768,11 +3223,12 @@
           const { name, email, message } = getFormValues();
 
           const text = encodeURIComponent(
-            `Hello Ahmed, I'm ${name}${email ? ` (${email})` : ''}.\n\n${message}`
+            language === 'ar'
+              ? `مرحباً أحمد، أنا ${name}${email ? ` (${email})` : ''}.\n\n${message}`
+              : `Hello Ahmed, I'm ${name}${email ? ` (${email})` : ''}.\n\n${message}`
           );
           window.open(`https://wa.me/201221303654?text=${text}`, '_blank', 'noopener,noreferrer');
-          feedback.style.color = '#4ade80';
-          feedback.textContent = 'Opening WhatsApp chat...';
+          setFeedback('Opening WhatsApp chat...', '#4ade80');
         });
       }
 
